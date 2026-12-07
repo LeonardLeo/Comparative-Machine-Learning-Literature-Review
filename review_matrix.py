@@ -10,7 +10,10 @@ def audit(path=SOURCE):
         for name in book.sheet_names:
             data=pd.read_excel(book,sheet_name=name,header=None)
             nonempty=data.dropna(how="all").dropna(axis=1,how="all")
-            report["sheets"].append({"name":name,"rows":len(nonempty),"columns":nonempty.shape[1],"first_row":[str(v)[:150] for v in nonempty.iloc[0].dropna()] if len(nonempty) else []})
+            report["sheets"].append({"name":name,"rows":len(nonempty),"columns":nonempty.shape[1]})
+            if name=="Full Literature Table":
+                for idx,row in nonempty.head(5).iterrows():
+                    print("HEADER_CANDIDATE",idx,json.dumps([str(v)[:80] for v in row.dropna()]))
     return report
 if __name__=="__main__":
     report=audit();out=ROOT/"results";out.mkdir(exist_ok=True)
