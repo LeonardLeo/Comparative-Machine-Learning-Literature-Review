@@ -1,7 +1,8 @@
 name: Inspect research evidence matrix
 on:
   push:
-    branches: ['portfolio/**']
+    branches: [main, 'portfolio/**']
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,3 +20,4 @@ jobs:
         with:
           name: evidence-matrix-schema
           path: results/
+          if-no-files-found: error
