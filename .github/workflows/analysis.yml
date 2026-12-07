@@ -1,0 +1,21 @@
+name: Inspect research evidence matrix
+on:
+  push:
+    branches: ['portfolio/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pandas==2.2.3 openpyxl==3.1.5
+      - run: python review_matrix.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidence-matrix-schema
+          path: results/
