@@ -12,8 +12,8 @@ def audit(path=SOURCE):
             nonempty=data.dropna(how="all").dropna(axis=1,how="all")
             report["sheets"].append({"name":name,"rows":len(nonempty),"columns":nonempty.shape[1]})
             if name=="Full Literature Table":
-                for idx,row in nonempty.head(5).iterrows():
-                    print("HEADER_CANDIDATE",idx,json.dumps([str(v)[:80] for v in row.dropna()]))
+                for idx,row in nonempty.iterrows():
+                    print("HEADER_CANDIDATE",idx,"nonempty",int(row.notna().sum()),json.dumps([str(v)[:80] for v in row.dropna()] if int(row.notna().sum())>=12 and idx<13 else [str(v)[:80] for v in row.dropna().iloc[:2]]))
     return report
 if __name__=="__main__":
     report=audit();out=ROOT/"results";out.mkdir(exist_ok=True)
